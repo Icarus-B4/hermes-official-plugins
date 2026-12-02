@@ -2,31 +2,19 @@
 
 <p align="center"><img src="../assets/type-glow.webp" alt="Type-Glow: Hermes Desktop plugin" width="100%"></p>
 
-Desktop plugin for Hermes. Renames the empty-chat headline, adds a **GlowFX** that
-follows the accent colour, and a **typewriter** effect. **Clicking the headline**
-opens the settings dialog (name, glow, typewriter, reset to original).
+Type Glow customizes the **New Session** screen in Hermes Desktop. Show a headline in the original Collapse Bold lettering, a PNG or animated GIF, or both with the logo above the headline. Glow follows your accent colour; the typewriter effect is optional. Click the headline or logo to change settings (English and German).
 
-The UI follows the app language (English / German) via plugin-scoped locale
-bundles (`ctx.i18n.register` + `usePluginI18n`).
+## Install from this community fork
 
-## Surfaces
+1. Download [`desktop/plugin.js`](desktop/plugin.js) using GitHub’s **Download raw file** button.
+2. Place it at `<HERMES_HOME>/desktop-plugins/type-glow/plugin.js` on the machine running **Hermes Desktop**. Create the folders if needed.
+3. In the Desktop command palette, run **Reload desktop plugins** or restart Desktop. Leave **Settings → Appearance → Intro Splash** enabled and open **New Session**.
+4. Click the headline to choose a name or a local PNG/GIF (up to 1 MiB). Select **Show logo above the headline** to keep both.
 
-- `CHAT_EMPTY_AREA` (Desktop plugin SDK) for existing empty sessions.
-- Intro-splash bridge: the core first-run splash is not a contribution area, so
-  the plugin polls it (`ctx.setInterval`, no `MutationObserver`) and restyles the
-  headline. Selectors are assembled at runtime, and the slot usage is disclosed
-  here and in the PR.
-- Plugin storage: `hermes.plugin.type-glow.*` (name / glow / typewrite).
+To uninstall, remove the `type-glow` disk plugin folder and reload desktop plugins. This removes the customization, not Hermes itself.
 
-## Disclosure (catalog rule 13)
+## Compatibility and privacy
 
-- No network calls.
-- No reads outside the plugin's own storage and the app's public theme values.
-- No shell commands, no background processes, no credentials.
-- The one move outside the documented SDK contribution areas: the plugin reads and
-  restyles the app's intro-splash markup (see above). A proper SDK hook is requested
-  in NousResearch/hermes-agent#158325.
+Community-maintained, not listed in the official catalog. Tested with Hermes Desktop 0.23.6 on Windows. Existing empty sessions use `CHAT_EMPTY_AREA`; the New Session customization uses an unofficial bridge to the intro markup. Desktop updates can change that markup. The plugin does not patch core files or turn Intro Splash on for you.
 
-## Install
-
-`hermes plugins install type-glow`
+The image you choose is stored in plugin settings locally. No upload, external service, or API key is required.
